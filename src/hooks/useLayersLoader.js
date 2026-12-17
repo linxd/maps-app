@@ -15,6 +15,7 @@ import geoJsonUrlLoader from '../loaders/geoJsonUrlLoader.js'
 import orgUnitLoader from '../loaders/orgUnitLoader.js'
 import thematicLoader from '../loaders/thematicLoader.js'
 import trackedEntityLoader from '../loaders/trackedEntityLoader.js'
+import { getLayersToLoad } from '../util/layerLoading.js'
 
 const loaders = {
     earthEngine: earthEngineLoader,
@@ -41,6 +42,7 @@ export const useLayersLoader = () => {
     } = useCachedData()
     const { showAlerts } = useLoaderAlerts()
     const allLayers = useSelector((state) => state.map.mapViews)
+    const mapZoom = useSelector((state) => state.map.mapZoom)
     const dataTable = useSelector((state) => state.dataTable)
     const dispatch = useDispatch()
     const { show: showLoaderAlert } = useAlert(
@@ -78,28 +80,9 @@ export const useLayersLoader = () => {
             dispatch(updateLayer(result))
         }
 
-        const unloadedLayers = allLayers.filter((layer) => {
-            if (layer.isLoading) {
-                return false
-            } else {
-                // The layer is not loaded - load it
-                if (!layer.isLoaded) {
-                    return true
-                }
-
-                // The layer is loaded but the data table is now displayed and
-                // event extended data hasn't been loaded yet - so load it
-                if (
-                    layer.layer === EVENT_LAYER &&
-                    layer.id === dataTable &&
-                    !layer.isExtended &&
-                    !layer.serverCluster
-                ) {
-                    return true
-                }
-
-                return false
-            }
+        const unloadedLayers = getLayersToLoad(allLayers, {
+            dataTable,
+            mapZoom,
         })
 
         // only load layers that have not yet been loaded
@@ -133,6 +116,7 @@ export const useLayersLoader = () => {
         showLoaderAlert,
         baseUrl,
         dataTable,
+        mapZoom,
         serverVersion,
         KeyTrackedEntityInstanceMaxLimit,
         KeyTrackedEntityMaxLimit,

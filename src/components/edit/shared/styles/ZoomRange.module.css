@@ -1,0 +1,30 @@
+.zoomRange {
+    margin-top: var(--spacers-dp12);
+    clear: both;
+}
+
+.title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: var(--spacers-dp4);
+}
+
+.fields {
+    display: flex;
+    gap: var(--spacers-dp8);
+}
+
+.help {
+    margin-top: var(--spacers-dp4);
+    max-width: 340px;
+    color: rgb(110, 122, 138);
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.error {
+    margin-top: var(--spacers-dp4);
+    color: #d32f2f;
+    font-size: 12px;
+    line-height: 16px;
+}

@@ -6,6 +6,10 @@ import {
     PADDING_DEFAULT,
     DURATION_DEFAULT,
 } from '../../../constants/layers.js'
+import {
+    applyLayerZoomRange,
+    isZoomInRange,
+} from '../../../util/zoomRange.js'
 
 class Layer extends PureComponent {
     static contextTypes = {
@@ -23,6 +27,8 @@ class Layer extends PureComponent {
         feature: PropTypes.object,
         index: PropTypes.number,
         isVisible: PropTypes.bool,
+        maxZoom: PropTypes.number,
+        minZoom: PropTypes.number,
         opacity: PropTypes.number,
         openContextMenu: PropTypes.func,
     }
@@ -40,6 +46,20 @@ class Layer extends PureComponent {
         this.createLayer()
     }
 
+    componentDidMount() {
+        const mapgl = this.getMapGL()
+
+        if (mapgl && typeof mapgl.on === 'function') {
+            mapgl.on('zoomend', this.onMapZoomChange)
+            mapgl.on('moveend', this.onMapZoomChange)
+            if (this.hasClusterMarkers) {
+                mapgl.on('sourcedata', this.onMapSourceData)
+            }
+        }
+
+        this.applyZoomRange()
+    }
+
     componentDidUpdate(prevProps, prevState = {}) {
         const {
             id,
@@ -50,6 +70,8 @@ class Layer extends PureComponent {
             editCounter,
             dataFilters,
             feature,
+            minZoom,
+            maxZoom,
         } = this.props
         const { period } = this.state
         const { period: prevPeriod } = prevState || {}
@@ -83,12 +105,31 @@ class Layer extends PureComponent {
             this.setLayerVisibility()
         }
 
+        if (
+            minZoom !== prevProps.minZoom ||
+            maxZoom !== prevProps.maxZoom
+        ) {
+            this.applyZoomRange()
+            this.setLayerVisibility()
+        }
+
         if (feature !== prevProps.feature) {
             this.highlightFeature(feature)
         }
     }
 
     componentWillUnmount() {
+        const mapgl = this.getMapGL()
+
+        if (mapgl && typeof mapgl.off === 'function') {
+            mapgl.off('zoomend', this.onMapZoomChange)
+            mapgl.off('moveend', this.onMapZoomChange)
+            if (this.hasClusterMarkers) {
+                mapgl.off('sourcedata', this.onMapSourceData)
+            }
+        }
+
+        clearTimeout(this.zoomSyncTimeout)
         this.removeLayer()
     }
 
@@ -106,6 +147,7 @@ class Layer extends PureComponent {
         })
 
         await map.addLayer(this.layer)
+        this.applyZoomRange()
         this.setLayerVisibility()
     }
 
@@ -123,8 +165,61 @@ class Layer extends PureComponent {
         }
     }
 
+    getMapGL() {
+        const { map } = this.context
+
+        return map && typeof map.getMapGL === 'function'
+            ? map.getMapGL()
+            : null
+    }
+
+    applyZoomRange() {
+        const { map } = this.context
+
+        applyLayerZoomRange(map, this.layer, {
+            minZoom: this.props.minZoom,
+            maxZoom: this.props.maxZoom,
+        })
+    }
+
+    onMapZoomChange = () => {
+        this.syncZoomVisibility()
+        clearTimeout(this.zoomSyncTimeout)
+        if (!this.isZoomVisible()) {
+            // Cluster markers are created asynchronously after the map moves
+            this.zoomSyncTimeout = setTimeout(this.syncZoomVisibility, 500)
+        }
+    }
+
+    onMapSourceData = () => {
+        if (!this.isZoomVisible()) {
+            clearTimeout(this.zoomSyncTimeout)
+            this.zoomSyncTimeout = setTimeout(this.syncZoomVisibility, 250)
+        }
+    }
+
+    syncZoomVisibility = () => {
+        if (this.layer) {
+            this.setLayerVisibility()
+        }
+    }
+
+    isZoomVisible() {
+        const mapgl = this.getMapGL()
+        const zoom =
+            mapgl && typeof mapgl.getZoom === 'function'
+                ? mapgl.getZoom()
+                : undefined
+
+        return isZoomInRange(zoom, this.props.minZoom, this.props.maxZoom)
+    }
+
     setLayerVisibility() {
-        this.layer.setVisibility(this.props.isVisible)
+        if (!this.layer) {
+            return
+        }
+
+        this.layer.setVisibility(this.props.isVisible && this.isZoomVisible())
     }
 
     setLayerOpacity() {

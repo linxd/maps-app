@@ -21,6 +21,7 @@ import { getLabelStyle } from '../../../util/labels.js'
 import { sortLegendItems } from '../../../util/legend.js'
 import { formatCount } from '../../../util/numbers.js'
 import { OPTION_SET_QUERY } from '../../../util/requests.js'
+import { hasZoomRange } from '../../../util/zoomRange.js'
 import EventPopup from './EventPopup.jsx'
 import Layer from './Layer.js'
 
@@ -169,13 +170,17 @@ class EventLayer extends Layer {
         }
 
         // Create and add event layer based on config object
+        this.hasClusterMarkers = config.type === 'donutCluster'
         this.layer = map.createLayer(config)
 
         map.addLayer(this.layer)
+        this.applyZoomRange()
         this.setLayerVisibility()
 
         // Fit map to layer bounds once (when first created)
-        this.fitBoundsOnce()
+        if (!hasZoomRange(this.props) || this.context.isPlugin) {
+            this.fitBoundsOnce()
+        }
     }
 
     // Mutates config in place: server/client/donut clustering, or a buffer.

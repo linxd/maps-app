@@ -10,7 +10,7 @@ import { getUniqueColor } from '../../util/colors.js'
 import OptionStyle from './OptionStyle.jsx'
 import styles from './styles/OptionSetStyle.module.css'
 
-const MAX_OPTIONS = 50
+const MAX_OPTIONS = 300
 
 const getColor = getUniqueColor(qualitativeColors)
 

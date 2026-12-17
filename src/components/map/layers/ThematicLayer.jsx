@@ -105,6 +105,7 @@ class ThematicLayer extends Layer {
         }
 
         map.addLayer(this.layer)
+        this.applyZoomRange()
         this.setLayerVisibility()
 
         const options = {}
@@ -193,6 +194,13 @@ class ThematicLayer extends Layer {
     componentDidUpdate(prevProps) {
         const prevPeriodId = prevProps.externalPeriod?.id
         const newPeriodId = this.props.externalPeriod?.id
+
+        if (
+            prevProps.minZoom !== this.props.minZoom ||
+            prevProps.maxZoom !== this.props.maxZoom
+        ) {
+            this.applyZoomRange()
+        }
 
         const dataChanged = prevProps.data !== this.props.data
         const valuesChanged =

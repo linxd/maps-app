@@ -4,7 +4,7 @@ import { useSetting } from '@dhis2/app-service-datastore'
 import i18n from '@dhis2/d2-i18n'
 import PropTypes from 'prop-types'
 import React, { useState } from 'react'
-import { connect } from 'react-redux'
+import { connect, useSelector } from 'react-redux'
 import { toggleDataTable } from '../../../actions/dataTable.js'
 import {
     editLayer,
@@ -24,12 +24,15 @@ import {
     DATA_TABLE_LAYER_TYPES,
     OPEN_AS_LAYER_TYPES,
     EXTERNAL_LAYER,
+    MIN_ZOOM,
+    MAX_ZOOM,
 } from '../../../constants/layers.js'
 import {
     getAnalyticalObjectFromThematicLayer,
     APP_URLS,
     CURRENT_AO_KEY,
 } from '../../../util/analyticalObject.js'
+import { isValidZoom, shouldDeferLayerLoad } from '../../../util/zoomRange.js'
 import Legend from '../../legend/Legend.jsx'
 import LegendAlert from '../../legend/LegendAlert.jsx'
 import DataDownloadDialog from '../download/DataDownloadDialog.jsx'
@@ -49,6 +52,7 @@ const OverlayCard = ({
     const [showDataDownloadDialog, setShowDataDownloadDialog] = useState(false)
     const { baseUrl } = useConfig()
     const [, /* actual value not used */ { set }] = useSetting(CURRENT_AO_KEY)
+    const mapZoom = useSelector((state) => state.map?.mapZoom)
     const layerRemovedAlert = useAlert(ALERT_MESSAGE_DYNAMIC, ALERT_SUCCESS)
 
     const {
@@ -60,7 +64,10 @@ const OverlayCard = ({
         isVisible,
         layer: layerType,
         isLoaded,
+        isLoading,
         loadError,
+        minZoom,
+        maxZoom,
     } = layer
 
     const canEdit = layerType !== EXTERNAL_LAYER
@@ -90,11 +97,22 @@ const OverlayCard = ({
         )
     }
 
+    const isDeferred =
+        !isLoaded && !isLoading && shouldDeferLayerLoad(layer, mapZoom)
+    const title = isLoaded
+        ? name
+        : isDeferred
+        ? i18n.t('Loads at zoom levels {{minZoom}}–{{maxZoom}}', {
+              minZoom: isValidZoom(minZoom) ? minZoom : MIN_ZOOM,
+              maxZoom: isValidZoom(maxZoom) ? maxZoom : MAX_ZOOM,
+          })
+        : i18n.t('Loading layer') + '...'
+
     return (
         <>
             <LayerCard
                 layer={layer}
-                title={isLoaded ? name : i18n.t('Loading layer') + '...'}
+                title={title}
                 subtitle={
                     isLoaded && legend && legend.period ? legend.period : null
                 }

@@ -1,5 +1,6 @@
 import { isString, isObject, sortBy } from 'lodash/fp'
 import { EXTERNAL_LAYER, EVENT_CENTROID_DEFAULT } from '../constants/layers.js'
+import { isValidZoom } from './zoomRange.js'
 
 export const getMigratedMapConfig = (config, defaultBasemapId) =>
     upgradeMapViews(
@@ -138,12 +139,38 @@ const upgradeMapViews = (config) => {
             }
         }
 
-        return {
+        const viewConfig = isString(view.config)
+            ? safeParseConfig(view.config)
+            : isObject(view.config)
+              ? view.config
+              : {}
+        const minZoom = isValidZoom(view.minZoom)
+            ? view.minZoom
+            : isValidZoom(viewConfig.minZoom)
+              ? viewConfig.minZoom
+              : undefined
+        const maxZoom = isValidZoom(view.maxZoom)
+            ? view.maxZoom
+            : isValidZoom(viewConfig.maxZoom)
+              ? viewConfig.maxZoom
+              : undefined
+
+        const upgradedView = {
             ...view,
             layer,
             colorScale,
             isVisible: view.hidden !== true,
         }
+        delete upgradedView.minZoom
+        delete upgradedView.maxZoom
+        if (minZoom !== undefined) {
+            upgradedView.minZoom = minZoom
+        }
+        if (maxZoom !== undefined) {
+            upgradedView.maxZoom = maxZoom
+        }
+
+        return upgradedView
     })
 
     return {

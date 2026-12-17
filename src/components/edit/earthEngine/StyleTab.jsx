@@ -14,6 +14,7 @@ import {
 } from '../../../util/colors.js'
 import { Checkbox } from '../../core/index.js'
 import BufferRadius from '../shared/BufferRadius.jsx'
+import ZoomRange from '../shared/ZoomRange.jsx'
 import styles from '../styles/LayerDialog.module.css'
 import LegendPreview from './LegendPreview.jsx'
 import StyleSelect from './StyleSelect.jsx'
@@ -91,6 +92,7 @@ const StyleTab = ({
                         dispatch(setCountFeaturesWithoutCoordinates(checked))
                     }
                 />
+                <ZoomRange />
             </div>
             {(isClassStyle || (hasReferenceScale && !useCustomScale)) && (
                 <LegendPreview style={style} showBelowMin={showBelowMin} />

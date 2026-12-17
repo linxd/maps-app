@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux'
 import { setFeatureStyle } from '../../../actions/layerEdit.js'
 import { Tab, Tabs } from '../../core/index.js'
 import FeatureStyle from '../shared/FeatureStyle.jsx'
+import ZoomRange from '../shared/ZoomRange.jsx'
 import styles from '../styles/LayerDialog.module.css'
 
 const GeoJsonDialog = ({ featureStyle, validateLayer, onLayerValidation }) => {
@@ -29,6 +30,7 @@ const GeoJsonDialog = ({ featureStyle, validateLayer, onLayerValidation }) => {
                             style={featureStyle}
                             onChange={(val) => dispatch(setFeatureStyle(val))}
                         />
+                        <ZoomRange />
                     </div>
                 </div>
             </div>

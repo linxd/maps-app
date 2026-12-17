@@ -28,6 +28,7 @@ import OrgUnitSelect from '../orgunits/OrgUnitSelect.jsx'
 import BufferRadius from './shared/BufferRadius.jsx'
 import Labels from './shared/Labels.jsx'
 import UnclassifiedLegend from './shared/UnclassifiedLegend.jsx'
+import ZoomRange from './shared/ZoomRange.jsx'
 import styles from './styles/LayerDialog.module.css'
 
 const QUERY = {
@@ -137,6 +138,7 @@ const FacilityDialog = ({
                                     )
                                 }
                             />
+                            <ZoomRange />
                         </div>
                         <div className={styles.flexColumn}>
                             <StyleByGroupSet

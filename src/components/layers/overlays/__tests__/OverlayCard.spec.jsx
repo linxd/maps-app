@@ -28,9 +28,15 @@ jest.mock('@dhis2/app-service-alerts', () => ({
 const mockStore = configureMockStore()
 
 describe('OverlayCard', () => {
-    const renderCard = (name) =>
+    const renderCard = (name, layerOverrides = {}, stateOverrides = {}) =>
         render(
-            <Provider store={mockStore({ dataTable: null, aggregations: {} })}>
+            <Provider
+                store={mockStore({
+                    dataTable: null,
+                    aggregations: {},
+                    ...stateOverrides,
+                })}
+            >
                 <OverlayCard
                     layer={{
                         id: 'layer1',
@@ -40,6 +46,7 @@ describe('OverlayCard', () => {
                         isExpanded: true,
                         isVisible: true,
                         opacity: 1,
+                        ...layerOverrides,
                     }}
                 />
             </Provider>
@@ -57,5 +64,38 @@ describe('OverlayCard', () => {
         expect(mockShow).toHaveBeenCalledWith({
             msg: 'Children < 5y & "others" deleted.',
         })
+    })
+
+    test('shows the zoom range while a zoom-limited event layer is deferred', () => {
+        renderCard(
+            'Events',
+            {
+                layer: 'event',
+                isLoaded: false,
+                minZoom: 5,
+                maxZoom: 12,
+            },
+            { map: { mapZoom: 3 } }
+        )
+
+        expect(
+            screen.getByText('Loads at zoom levels 5–12')
+        ).toBeInTheDocument()
+    })
+
+    test('shows a loading status while a zoom-limited event layer is loading', () => {
+        renderCard(
+            'Events',
+            {
+                layer: 'event',
+                isLoaded: false,
+                isLoading: true,
+                minZoom: 5,
+                maxZoom: 12,
+            },
+            { map: { mapZoom: 8 } }
+        )
+
+        expect(screen.getByText('Loading layer...')).toBeInTheDocument()
     })
 })

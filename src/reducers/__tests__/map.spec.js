@@ -128,6 +128,39 @@ describe('map reducer - MAP_NEW / MAP_SET', () => {
     })
 })
 
+describe('map reducer - MAP_ZOOM_SET', () => {
+    it('stores the current map zoom', () => {
+        const result = map(defaultState, {
+            type: types.MAP_ZOOM_SET,
+            zoom: 7.5,
+        })
+
+        expect(result.mapZoom).toBe(7.5)
+    })
+
+    it('returns the same state when the zoom is unchanged', () => {
+        const state = { ...defaultState, mapZoom: 7.5 }
+
+        expect(
+            map(state, {
+                type: types.MAP_ZOOM_SET,
+                zoom: 7.5,
+            })
+        ).toBe(state)
+    })
+
+    it('keeps the runtime zoom when replacing the map views', () => {
+        const state = { ...defaultState, mapZoom: 6 }
+
+        const result = map(state, {
+            type: types.MAP_SET,
+            payload: { mapViews: [{ id: 'layer1' }] },
+        })
+
+        expect(result.mapZoom).toBe(6)
+    })
+})
+
 describe('map reducer - MAP_PROPS_SET / MAP_COORDINATE_OPEN / MAP_COORDINATE_CLOSE', () => {
     it('merges props into the state', () => {
         const result = map(defaultState, {

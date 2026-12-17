@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-03T09:39:28.361Z\n"
-"PO-Revision-Date: 2026-11-03T09:39:28.362Z\n"
+"POT-Creation-Date: 2026-12-15T01:49:03.810Z\n"
+"PO-Revision-Date: 2026-12-15T01:49:03.812Z\n"
 
 msgid "2020"
 msgstr "2020"
@@ -125,14 +125,11 @@ msgstr "Include unclassified events"
 msgid "Include events with no data"
 msgstr "Include events with no data"
 
-msgid "Previously selected value not available in list: {{id}}"
-msgstr "Previously selected value not available in list: {{id}}"
-
-msgid "Style by data item"
-msgstr "Style by data item"
-
 msgid "Add filter"
 msgstr "Add filter"
+
+msgid "Previously selected value not available in list: {{id}}"
+msgstr "Previously selected value not available in list: {{id}}"
 
 msgid "Data item"
 msgstr "Data item"
@@ -154,6 +151,9 @@ msgstr "Operator"
 
 msgid "Date"
 msgstr "Date"
+
+msgid "Style by data item"
+msgstr "Style by data item"
 
 msgid "No results found"
 msgstr "No results found"
@@ -270,57 +270,6 @@ msgstr "Cancel"
 msgid "Close"
 msgstr "Close"
 
-msgid "No organisation units are selected"
-msgstr "No organisation units are selected"
-
-msgid "Organisation Units"
-msgstr "Organisation Units"
-
-msgid "Style"
-msgstr "Style"
-
-msgid "Count org units without a point location"
-msgstr "Count org units without a point location"
-
-msgid "Point color"
-msgstr "Point color"
-
-msgid "Point radius"
-msgstr "Point radius"
-
-msgid "event"
-msgstr "event"
-
-msgid "tracked entity"
-msgstr "tracked entity"
-
-msgid "facility"
-msgstr "facility"
-
-msgid "thematic"
-msgstr "thematic"
-
-msgid "org unit"
-msgstr "org unit"
-
-msgid "Earth Engine"
-msgstr "Earth Engine"
-
-msgid "feature"
-msgstr "feature"
-
-msgid "Edit {{name}} layer"
-msgstr "Edit {{name}} layer"
-
-msgid "Add new {{name}} layer"
-msgstr "Add new {{name}} layer"
-
-msgid "Update layer"
-msgstr "Update layer"
-
-msgid "Add layer"
-msgstr "Add layer"
-
 msgid "Area statistics (popups and data table)"
 msgstr "Area statistics (popups and data table)"
 
@@ -332,6 +281,12 @@ msgstr "Data"
 
 msgid "Period"
 msgstr "Period"
+
+msgid "Organisation Units"
+msgstr "Organisation Units"
+
+msgid "Style"
+msgstr "Style"
 
 msgid "Dataset"
 msgstr "Dataset"
@@ -452,6 +407,51 @@ msgstr "You can style events by data element after selecting a program."
 msgid "Event status"
 msgstr "Event status"
 
+msgid "No organisation units are selected"
+msgstr "No organisation units are selected"
+
+msgid "Count org units without a point location"
+msgstr "Count org units without a point location"
+
+msgid "Point color"
+msgstr "Point color"
+
+msgid "Point radius"
+msgstr "Point radius"
+
+msgid "event"
+msgstr "event"
+
+msgid "tracked entity"
+msgstr "tracked entity"
+
+msgid "facility"
+msgstr "facility"
+
+msgid "thematic"
+msgstr "thematic"
+
+msgid "org unit"
+msgstr "org unit"
+
+msgid "Earth Engine"
+msgstr "Earth Engine"
+
+msgid "feature"
+msgstr "feature"
+
+msgid "Edit {{name}} layer"
+msgstr "Edit {{name}} layer"
+
+msgid "Add new {{name}} layer"
+msgstr "Add new {{name}} layer"
+
+msgid "Update layer"
+msgstr "Update layer"
+
+msgid "Add layer"
+msgstr "Add layer"
+
 msgid "Boundary color"
 msgstr "Boundary color"
 
@@ -518,6 +518,25 @@ msgstr ""
 
 msgid "Select at least {{number}} periods or 1 multi-period."
 msgstr "Select at least {{number}} periods or 1 multi-period."
+
+msgid "Visible zoom range"
+msgstr "Visible zoom range"
+
+msgid "Min zoom"
+msgstr "Min zoom"
+
+msgid "Max zoom"
+msgstr "Max zoom"
+
+msgid "Min zoom cannot be greater than max zoom"
+msgstr "Min zoom cannot be greater than max zoom"
+
+msgid ""
+"Zoom levels {{min}}-{{max}} ({{min}} = world view, {{max}} = most "
+"detailed). Leave empty for no limit."
+msgstr ""
+"Zoom levels {{min}}-{{max}} ({{min}} = world view, {{max}} = most "
+"detailed). Leave empty for no limit."
 
 msgid "Aggregation type"
 msgstr "Aggregation type"
@@ -631,25 +650,6 @@ msgstr "Group set"
 msgid "Style by group set"
 msgstr "Style by group set"
 
-msgid "Manage available layer sources"
-msgstr "Manage available layer sources"
-
-msgid "Configure available layer sources"
-msgstr "Configure available layer sources"
-
-msgid ""
-"Choose which layer sources are available to add to maps. This selection "
-"applies to all users."
-msgstr ""
-"Choose which layer sources are available to add to maps. This selection "
-"applies to all users."
-
-msgid "Collapse"
-msgstr "Collapse"
-
-msgid "Expand"
-msgstr "Expand"
-
 msgid "External basemap"
 msgstr "External basemap"
 
@@ -678,8 +678,17 @@ msgstr "Use human-readable keys"
 msgid "Data download failed."
 msgstr "Data download failed."
 
+msgid "Collapse"
+msgstr "Collapse"
+
+msgid "Expand"
+msgstr "Expand"
+
 msgid "External layer"
 msgstr "External layer"
+
+msgid "Loads at zoom levels {{minZoom}}–{{maxZoom}}"
+msgstr "Loads at zoom levels {{minZoom}}–{{maxZoom}}"
 
 msgid "Loading layer"
 msgstr "Loading layer"
@@ -725,6 +734,19 @@ msgstr "Duplicate layer"
 
 msgid "Remove layer"
 msgstr "Remove layer"
+
+msgid "Manage available layer sources"
+msgstr "Manage available layer sources"
+
+msgid "Configure available layer sources"
+msgstr "Configure available layer sources"
+
+msgid ""
+"Choose which layer sources are available to add to maps. This selection "
+"applies to all users."
+msgstr ""
+"Choose which layer sources are available to add to maps. This selection "
+"applies to all users."
 
 msgid "Filters"
 msgstr "Filters"
@@ -811,21 +833,24 @@ msgstr "Show longitude/latitude"
 msgid "Show {{name}}"
 msgstr "Show {{name}}"
 
-msgid "Longitude"
-msgstr "Longitude"
-
-msgid "Latitude"
-msgstr "Latitude"
-
-msgid ""
-"Failed to initialize the map. Your system may not support WebGL. Verify "
-"compatibility here: {{url}}"
-msgstr ""
-"Failed to initialize the map. Your system may not support WebGL. Verify "
-"compatibility here: {{url}}"
-
 msgid "Basemap could not be added: {{message}}"
 msgstr "Basemap could not be added: {{message}}"
+
+msgid ""
+"Google Earth Engine failed. Is the service configured for this DHIS2 "
+"instance?"
+msgstr ""
+"Google Earth Engine failed. Is the service configured for this DHIS2 "
+"instance?"
+
+msgid "no value"
+msgstr "no value"
+
+msgid "All"
+msgstr "All"
+
+msgid "Loading data"
+msgstr "Loading data"
 
 msgid "Could not retrieve event data"
 msgstr "Could not retrieve event data"
@@ -848,21 +873,18 @@ msgstr "Could not retrieve tracked entity data"
 msgid "Last updated"
 msgstr "Last updated"
 
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "Latitude"
+msgstr "Latitude"
+
 msgid ""
-"Google Earth Engine failed. Is the service configured for this DHIS2 "
-"instance?"
+"Failed to initialize the map. Your system may not support WebGL. Verify "
+"compatibility here: {{url}}"
 msgstr ""
-"Google Earth Engine failed. Is the service configured for this DHIS2 "
-"instance?"
-
-msgid "no value"
-msgstr "no value"
-
-msgid "All"
-msgstr "All"
-
-msgid "Loading data"
-msgstr "Loading data"
+"Failed to initialize the map. Your system may not support WebGL. Verify "
+"compatibility here: {{url}}"
 
 msgid "acres"
 msgstr "acres"
@@ -1423,20 +1445,14 @@ msgstr ""
 msgid "Population"
 msgstr "Population"
 
-msgid "people per km²"
-msgstr "people per km²"
-
-msgid "Estimated number of people living in an area."
-msgstr "Estimated number of people living in an area."
-
-msgid "people per hectare"
-msgstr "people per hectare"
-
 msgid "Population age groups WorldPop Global1"
 msgstr "Population age groups WorldPop Global1"
 
 msgid "Estimated number of people living in an area, grouped by age and gender."
 msgstr "Estimated number of people living in an area, grouped by age and gender."
+
+msgid "people per hectare"
+msgstr "people per hectare"
 
 msgid "~100 meters"
 msgstr "~100 meters"
@@ -1551,6 +1567,12 @@ msgstr "Female 80 years and above"
 
 msgid "Population WorldPop Global1"
 msgstr "Population WorldPop Global1"
+
+msgid "Estimated number of people living in an area."
+msgstr "Estimated number of people living in an area."
+
+msgid "people per km²"
+msgstr "people per km²"
 
 msgid "Precipitation"
 msgstr "Precipitation"

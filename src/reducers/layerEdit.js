@@ -518,6 +518,26 @@ const layerEdit = (state = null, action) => {
                 areaRadius: action.radius,
             }
 
+        case types.LAYER_EDIT_MIN_ZOOM_SET: {
+            const nextState = { ...state }
+            if (Number.isFinite(action.minZoom)) {
+                nextState.minZoom = action.minZoom
+            } else {
+                delete nextState.minZoom
+            }
+            return nextState
+        }
+
+        case types.LAYER_EDIT_MAX_ZOOM_SET: {
+            const nextState = { ...state }
+            if (Number.isFinite(action.maxZoom)) {
+                nextState.maxZoom = action.maxZoom
+            } else {
+                delete nextState.maxZoom
+            }
+            return nextState
+        }
+
         case types.LAYER_EDIT_GEOMETRY_CENTROIDS_SET:
             return {
                 ...state,

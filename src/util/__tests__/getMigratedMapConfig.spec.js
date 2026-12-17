@@ -432,3 +432,59 @@ test('passes compact event filter column through unchanged', () => {
         },
     ])
 })
+
+test('getMigratedMapConfig extracts zoom range from config JSON string', () => {
+    const config = {
+        mapViews: [
+            {
+                layer: 'event',
+                name: 'Events',
+                config: '{"minZoom":4,"maxZoom":12}',
+            },
+        ],
+    }
+    const result = getMigratedMapConfig(config, defaultBasemapId)
+    expect(result.mapViews[0].minZoom).toBe(4)
+    expect(result.mapViews[0].maxZoom).toBe(12)
+})
+
+test('getMigratedMapConfig prefers valid top-level zoom range over config', () => {
+    const config = {
+        mapViews: [
+            {
+                layer: 'earthEngine',
+                name: 'Population',
+                minZoom: 2,
+                maxZoom: 8,
+                config: { minZoom: 5, maxZoom: 15 },
+            },
+        ],
+    }
+    const result = getMigratedMapConfig(config, defaultBasemapId)
+    expect(result.mapViews[0].minZoom).toBe(2)
+    expect(result.mapViews[0].maxZoom).toBe(8)
+})
+
+test('getMigratedMapConfig ignores invalid zoom values', () => {
+    const config = {
+        mapViews: [
+            {
+                layer: 'thematic',
+                name: 'Malaria',
+                minZoom: '3',
+                maxZoom: null,
+                config: '{not valid json',
+            },
+            {
+                layer: 'event',
+                name: 'Events',
+                config: '{"minZoom":"bad","maxZoom":9}',
+            },
+        ],
+    }
+    const result = getMigratedMapConfig(config, defaultBasemapId)
+    expect(result.mapViews[0]).not.toHaveProperty('minZoom')
+    expect(result.mapViews[0]).not.toHaveProperty('maxZoom')
+    expect(result.mapViews[1]).not.toHaveProperty('minZoom')
+    expect(result.mapViews[1].maxZoom).toBe(9)
+})

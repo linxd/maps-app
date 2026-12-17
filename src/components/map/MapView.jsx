@@ -22,6 +22,7 @@ const MapView = (props) => {
         interpretationModalOpen,
         openContextMenu,
         setMapObject,
+        setMapZoom,
         resizeCount,
         layersSorting,
         ...layerDispatchActions
@@ -76,6 +77,7 @@ const MapView = (props) => {
                             openContextMenu={openContextMenu}
                             resizeCount={resizeCount}
                             setMapObject={setMapObject}
+                            setMapZoom={setMapZoom}
                             baseUrl={baseUrl}
                             engine={engine}
                             nameProperty={nameProperty}
@@ -103,6 +105,7 @@ MapView.propTypes = {
     openContextMenu: PropTypes.func,
     resizeCount: PropTypes.number,
     setMapObject: PropTypes.func,
+    setMapZoom: PropTypes.func,
 }
 
 export default MapView

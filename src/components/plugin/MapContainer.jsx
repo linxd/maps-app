@@ -57,7 +57,10 @@ const MapContainer = ({ visualization }) => {
 
             setConfig({
                 ...initialConfig,
-                basemap,
+                basemap: {
+                    ...basemap,
+                    opacity: initialConfig.basemap?.opacity ?? 1,
+                },
             })
         }
 

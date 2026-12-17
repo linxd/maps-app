@@ -7,6 +7,7 @@ import {
     sortPeriodsByLevelAndStartDate,
     addPeriodsDetails,
 } from '../../util/periods.js'
+import { isValidZoom } from '../../util/zoomRange.js'
 import Timeline from '../periods/Timeline.jsx'
 import BasemapLayer from './layers/BasemapLayer.js'
 import EarthEngineLayer from './layers/earthEngine/EarthEngineLayer.jsx'
@@ -56,6 +57,7 @@ class Map extends Component {
         setAggregations: PropTypes.func,
         setFeatureProfile: PropTypes.func,
         setMapObject: PropTypes.func,
+        setMapZoom: PropTypes.func,
         zoom: PropTypes.number,
     }
 
@@ -116,6 +118,13 @@ class Map extends Component {
 
         map.resize()
 
+        const mapgl = map.getMapGL()
+
+        if (mapgl && typeof mapgl.on === 'function') {
+            mapgl.on('zoomend', this.onMapZoomChange)
+            mapgl.on('moveend', this.onMapZoomChange)
+        }
+
         // Add map controls
         if (controls) {
             controls
@@ -134,6 +143,8 @@ class Map extends Component {
         } else {
             map.fitWorld()
         }
+
+        this.syncMapZoom()
     }
 
     componentDidUpdate(prevProps) {
@@ -163,6 +174,13 @@ class Map extends Component {
             window.removeEventListener('resize', this._onWindowResize)
         }
         if (this.map) {
+            const mapgl = this.map.getMapGL()
+
+            if (mapgl && typeof mapgl.off === 'function') {
+                mapgl.off('zoomend', this.onMapZoomChange)
+                mapgl.off('moveend', this.onMapZoomChange)
+            }
+
             this.map.off('ready', this.onMapReady)
             this.map.remove()
             delete this.map
@@ -265,11 +283,34 @@ class Map extends Component {
 
     onMapReady = (map) => {
         this.setState({ map })
+        this.syncMapZoom()
 
         const { setMapObject } = this.props
 
         if (setMapObject) {
             setMapObject(this.map)
+        }
+    }
+
+    onMapZoomChange = () => {
+        this.syncMapZoom()
+    }
+
+    syncMapZoom = () => {
+        const { setMapZoom } = this.props
+
+        if (!setMapZoom) {
+            return
+        }
+
+        const mapgl = this.map?.getMapGL?.()
+        const zoom =
+            mapgl && typeof mapgl.getZoom === 'function'
+                ? mapgl.getZoom()
+                : undefined
+
+        if (isValidZoom(zoom)) {
+            setMapZoom(zoom)
         }
     }
 

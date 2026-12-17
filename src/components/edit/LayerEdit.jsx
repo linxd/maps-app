@@ -13,6 +13,7 @@ import { connect } from 'react-redux'
 import { addLayer, updateLayer, cancelLayer } from '../../actions/layers.js'
 import { EARTH_ENGINE_LAYER } from '../../constants/layers.js'
 import useKeyDown from '../../hooks/useKeyDown.js'
+import { isValidZoom } from '../../util/zoomRange.js'
 import { useCachedData } from '../cachedDataProvider/CachedDataProvider.jsx'
 import { useOrgUnits } from '../OrgUnitsProvider.jsx'
 import EarthEngineDialog from './earthEngine/EarthEngineDialog.jsx'
@@ -54,7 +55,15 @@ const LayerEdit = ({ layer, addLayer, updateLayer, cancelLayer }) => {
     const onLayerValidation = (isValid) => {
         setIsValidLayer(false)
         if (isValid) {
-            const { id, editCounter = 0 } = layer
+            const { id, editCounter = 0, minZoom, maxZoom } = layer
+
+            if (
+                isValidZoom(minZoom) &&
+                isValidZoom(maxZoom) &&
+                minZoom > maxZoom
+            ) {
+                return
+            }
 
             const config = {
                 ...layer,

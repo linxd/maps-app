@@ -10,6 +10,7 @@ import {
     showEarthEngineValue,
     clearAlerts,
     syncMapPeriods,
+    setMapZoom,
 } from '../map.js'
 
 describe('newMap', () => {
@@ -104,6 +105,15 @@ describe('syncMapPeriods', () => {
             type: types.MAP_PERIODS_SYNC,
             periods,
             renderingStrategy: 'SINGLE',
+        })
+    })
+})
+
+describe('setMapZoom', () => {
+    it('creates a MAP_ZOOM_SET action', () => {
+        expect(setMapZoom(7)).toEqual({
+            type: types.MAP_ZOOM_SET,
+            zoom: 7,
         })
     })
 })

@@ -238,3 +238,7 @@ export const MIN_RADIUS = 1
 export const MAX_RADIUS = 100
 
 export const NONE = 'none'
+
+/* ZOOM RANGE */
+export const MIN_ZOOM = 0
+export const MAX_ZOOM = 18

@@ -4,7 +4,10 @@ import React from 'react'
 import TrackedEntityDialog from '../TrackedEntityDialog.jsx'
 
 jest.mock('@dhis2/app-runtime', () => ({ useConfig: jest.fn() }))
-jest.mock('react-redux', () => ({ useDispatch: () => jest.fn() }))
+jest.mock('react-redux', () => ({
+    useDispatch: () => jest.fn(),
+    useSelector: () => ({}),
+}))
 jest.mock(
     '../../../trackedEntity/TrackedEntityTypeSelect.jsx',
     () => () => null

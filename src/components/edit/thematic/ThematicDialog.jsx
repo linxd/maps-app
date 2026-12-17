@@ -47,6 +47,7 @@ import StartEndDate from '../../periods/StartEndDate.jsx'
 import Labels from '../shared/Labels.jsx'
 import NoDataLegend from '../shared/NoDataLegend.jsx'
 import UnclassifiedLegend from '../shared/UnclassifiedLegend.jsx'
+import ZoomRange from '../shared/ZoomRange.jsx'
 import styles from '../styles/LayerDialog.module.css'
 import AggregationTypeSelect from './AggregationTypeSelect.jsx'
 import CompletedOnlyCheckbox from './CompletedOnlyCheckbox.jsx'
@@ -560,6 +561,7 @@ const ThematicDialog = ({
                                     )
                                 }
                             />
+                            <ZoomRange />
                         </div>
                         <div className={styles.flexColumn}>
                             <NumericLegendStyle

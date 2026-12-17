@@ -297,6 +297,18 @@ export const setBufferRadius = (radius) => ({
     radius,
 })
 
+// Set minimum zoom level at which a layer is visible
+export const setMinZoom = (minZoom) => ({
+    type: types.LAYER_EDIT_MIN_ZOOM_SET,
+    minZoom,
+})
+
+// Set maximum zoom level at which a layer is visible
+export const setMaxZoom = (maxZoom) => ({
+    type: types.LAYER_EDIT_MAX_ZOOM_SET,
+    maxZoom,
+})
+
 // Set geometry to centroid (events)
 export const setGeometryCentroid = (checked) => ({
     type: types.LAYER_EDIT_GEOMETRY_CENTROIDS_SET,

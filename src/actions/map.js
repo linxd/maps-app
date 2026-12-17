@@ -47,3 +47,8 @@ export const syncMapPeriods = (periods, renderingStrategy) => ({
     periods,
     renderingStrategy,
 })
+
+export const setMapZoom = (zoom) => ({
+    type: types.MAP_ZOOM_SET,
+    zoom,
+})

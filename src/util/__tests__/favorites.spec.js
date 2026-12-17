@@ -921,4 +921,124 @@ describe('cleanMapConfig', () => {
         ])
         expect(cleanedConfig.mapViews[0].config).toBeUndefined()
     })
+    test('serializes zoom range into config JSON for common layers', () => {
+        const config = {
+            mapViews: [
+                {
+                    layer: 'event',
+                    name: 'My Events',
+                    rows: [],
+                    minZoom: 5,
+                    maxZoom: 11,
+                },
+            ],
+        }
+        const cleanedConfig = cleanMapConfig({
+            config,
+            defaultBasemapId: 'default',
+        })
+        const mapView = cleanedConfig.mapViews[0]
+        const parsedConfig = JSON.parse(mapView.config)
+        expect(parsedConfig.minZoom).toBe(5)
+        expect(parsedConfig.maxZoom).toBe(11)
+        expect(mapView).not.toHaveProperty('minZoom')
+        expect(mapView).not.toHaveProperty('maxZoom')
+    })
+
+    test('serializes zoom range into config JSON for earth engine layers', () => {
+        const config = {
+            mapViews: [
+                {
+                    layer: 'earthEngine',
+                    layerId: 'NASA/FIRMS',
+                    name: 'Fire',
+                    rows: [],
+                    minZoom: 3,
+                },
+            ],
+        }
+        const cleanedConfig = cleanMapConfig({
+            config,
+            defaultBasemapId: 'default',
+        })
+        const mapView = cleanedConfig.mapViews[0]
+        const parsedConfig = JSON.parse(mapView.config)
+        expect(parsedConfig.minZoom).toBe(3)
+        expect(parsedConfig.maxZoom).toBeUndefined()
+        expect(mapView).not.toHaveProperty('minZoom')
+    })
+
+    test('serializes zoom range into config JSON for tracked entity layers', () => {
+        const config = {
+            mapViews: [
+                {
+                    layer: 'trackedEntity',
+                    name: 'Tracked entity',
+                    rows: [],
+                    minZoom: 6,
+                    maxZoom: 14,
+                },
+            ],
+        }
+        const cleanedConfig = cleanMapConfig({
+            config,
+            defaultBasemapId: 'default',
+        })
+        const mapView = cleanedConfig.mapViews[0]
+        const parsedConfig = JSON.parse(mapView.config)
+        expect(parsedConfig.minZoom).toBe(6)
+        expect(parsedConfig.maxZoom).toBe(14)
+        expect(mapView).not.toHaveProperty('minZoom')
+        expect(mapView).not.toHaveProperty('maxZoom')
+    })
+
+    test('serializes zoom range into geoJson config object', () => {
+        const config = {
+            mapViews: [
+                {
+                    layer: 'geoJsonUrl',
+                    name: 'GeoJSON',
+                    config: { id: 'abc', type: 'geoJson' },
+                    featureStyle: { color: 'transparent', weight: 1 },
+                    minZoom: 4,
+                    maxZoom: 10,
+                },
+            ],
+        }
+        const cleanedConfig = cleanMapConfig({
+            config,
+            defaultBasemapId: 'default',
+        })
+        const mapView = cleanedConfig.mapViews[0]
+        expect(JSON.parse(mapView.config)).toEqual({
+            id: 'abc',
+            type: 'geoJson',
+            featureStyle: { color: 'transparent', weight: 1 },
+            minZoom: 4,
+            maxZoom: 10,
+        })
+        expect(mapView).not.toHaveProperty('minZoom')
+        expect(mapView).not.toHaveProperty('maxZoom')
+    })
+
+    test('preserves zoom range at top level when mapview config is not cleaned', () => {
+        const config = {
+            mapViews: [
+                {
+                    layer: 'thematic',
+                    name: 'Thematic',
+                    rows: [],
+                    minZoom: 2,
+                    maxZoom: 9,
+                },
+            ],
+        }
+        const cleanedConfig = cleanMapConfig({
+            config,
+            defaultBasemapId: 'default',
+            cleanMapviewConfig: false,
+        })
+        expect(cleanedConfig.mapViews[0].minZoom).toBe(2)
+        expect(cleanedConfig.mapViews[0].maxZoom).toBe(9)
+    })
 })

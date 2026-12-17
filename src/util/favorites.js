@@ -65,6 +65,8 @@ const validLayerProperties = [
     'layerId',
     'legendSet',
     'method',
+    'minZoom',
+    'maxZoom',
     'name',
     'noDataColor',
     'noDataLegend',
@@ -180,10 +182,16 @@ const buildCommonLayerConfigData = (layer) => {
     if (layer.labelDataItem) {
         configData.labelDataItem = layer.labelDataItem
     }
+    if (layer.minZoom !== undefined) {
+        configData.minZoom = layer.minZoom
+    }
+    if (layer.maxZoom !== undefined) {
+        configData.maxZoom = layer.maxZoom
+    }
     return configData
 }
 
-const deleteCommonLayerConfigProps = (layer) => {
+const deleteCommonLayerConfigProps = (layer, cleanMapviewConfig) => {
     if (layer.noDataLegend) {
         layer.noDataColor = layer.noDataLegend.color // noDataColor is the DHIS2 API schema field — store color there for backward compatibility
     }
@@ -194,14 +202,26 @@ const deleteCommonLayerConfigProps = (layer) => {
     delete layer.countFeaturesWithoutCoordinates
     delete layer.countEventsOutsideOrgUnits
     delete layer.labelDataItem
+    if (cleanMapviewConfig) {
+        delete layer.minZoom
+        delete layer.maxZoom
+    }
 }
 
 const buildEarthEngineLayerConfigData = (layer) => {
     const { layerId: id, band, style, aggregationType, period } = layer
-    return omitBy(isNil, { id, style, band, aggregationType, period })
+    return omitBy(isNil, {
+        id,
+        style,
+        band,
+        aggregationType,
+        period,
+        minZoom: layer.minZoom,
+        maxZoom: layer.maxZoom,
+    })
 }
 
-const deleteEarthEngineLayerProps = (layer) => {
+const deleteEarthEngineLayerProps = (layer, cleanMapviewConfig) => {
     delete layer.layerId
     delete layer.datasetId
     delete layer.style
@@ -211,6 +231,10 @@ const deleteEarthEngineLayerProps = (layer) => {
     delete layer.periodType
     delete layer.aggregationType
     delete layer.band
+    if (cleanMapviewConfig) {
+        delete layer.minZoom
+        delete layer.maxZoom
+    }
 }
 
 const buildTrackedEntityLayerConfigData = (layer) => ({
@@ -224,15 +248,21 @@ const buildTrackedEntityLayerConfigData = (layer) => ({
           }
         : null,
     periodType: layer.periodType,
+    minZoom: layer.minZoom,
+    maxZoom: layer.maxZoom,
 })
 
-const deleteTrackedEntityLayerProps = (layer) => {
+const deleteTrackedEntityLayerProps = (layer, cleanMapviewConfig) => {
     delete layer.relationshipType
     delete layer.relatedPointColor
     delete layer.relatedPointRadius
     delete layer.relationshipLineColor
     delete layer.relationshipOutsideProgram
     delete layer.periodType
+    if (cleanMapviewConfig) {
+        delete layer.minZoom
+        delete layer.maxZoom
+    }
 }
 
 // TODO: This feels hacky, find better way to clean map configs before saving
@@ -255,22 +285,33 @@ const models2objects = (layer, cleanMapviewConfig) => {
                 buildEarthEngineLayerConfigData(layer)
             )
         }
-        deleteEarthEngineLayerProps(layer)
+        deleteEarthEngineLayerProps(layer, cleanMapviewConfig)
     } else if (layerType === TRACKED_ENTITY_LAYER) {
         if (cleanMapviewConfig) {
             layer.config = JSON.stringify(
                 buildTrackedEntityLayerConfigData(layer)
             )
         }
-        deleteTrackedEntityLayerProps(layer)
+        deleteTrackedEntityLayerProps(layer, cleanMapviewConfig)
     } else if (layerType === GEOJSON_URL_LAYER) {
         if (cleanMapviewConfig) {
-            layer.config = {
+            const config = {
                 ...layer.config,
                 featureStyle: { ...layer.featureStyle },
             }
+            if (layer.minZoom !== undefined) {
+                config.minZoom = layer.minZoom
+            }
+            if (layer.maxZoom !== undefined) {
+                config.maxZoom = layer.maxZoom
+            }
+            layer.config = config
         }
         delete layer.featureStyle
+        if (cleanMapviewConfig) {
+            delete layer.minZoom
+            delete layer.maxZoom
+        }
     } else if (
         layerType === EVENT_LAYER ||
         layerType === THEMATIC_LAYER ||
@@ -283,7 +324,7 @@ const models2objects = (layer, cleanMapviewConfig) => {
                 layer.config = JSON.stringify(configData)
             }
         }
-        deleteCommonLayerConfigProps(layer)
+        deleteCommonLayerConfigProps(layer, cleanMapviewConfig)
     }
     delete layer.id
 

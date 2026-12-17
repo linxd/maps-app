@@ -3,8 +3,13 @@ import React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { setAggregations } from '../../actions/aggregations.js'
 import { setFeatureProfile } from '../../actions/feature.js'
-import { openContextMenu, closeCoordinatePopup } from '../../actions/map.js'
+import {
+    openContextMenu,
+    closeCoordinatePopup,
+    setMapZoom,
+} from '../../actions/map.js'
 import useBasemapConfig from '../../hooks/useBasemapConfig.js'
+import { isZoomLimitedEventLayer } from '../../util/zoomRange.js'
 import MapLoadingMask from './MapLoadingMask.jsx'
 import MapName from './MapName.jsx'
 import MapView from './MapView.jsx'
@@ -22,7 +27,9 @@ const MapContainer = ({ resizeCount, setMap }) => {
     const dispatch = useDispatch()
 
     const loadedMapViews = mapViews.filter((layer) => layer.isLoaded)
-    const isLoading = loadedMapViews.length !== mapViews.length
+    const isLoading = mapViews.some(
+        (layer) => !layer.isLoaded && !isZoomLimitedEventLayer(layer)
+    )
 
     return (
         <>
@@ -41,6 +48,7 @@ const MapContainer = ({ resizeCount, setMap }) => {
                 setFeatureProfile={(val) => dispatch(setFeatureProfile(val))}
                 resizeCount={resizeCount}
                 setMapObject={setMap}
+                setMapZoom={(zoom) => dispatch(setMapZoom(zoom))}
                 layersSorting={layersSorting}
             />
             {isLoading && <MapLoadingMask />}

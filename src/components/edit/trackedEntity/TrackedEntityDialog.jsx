@@ -47,6 +47,7 @@ import StartEndDate from '../../periods/StartEndDate.jsx'
 import ProgramSelect from '../../program/ProgramSelect.jsx'
 import TrackedEntityTypeSelect from '../../trackedEntity/TrackedEntityTypeSelect.jsx'
 import BufferRadius from '../shared/BufferRadius.jsx'
+import ZoomRange from '../shared/ZoomRange.jsx'
 import styles from '../styles/LayerDialog.module.css'
 import PeriodTypeSelect from './PeriodTypeSelect.jsx'
 import ProgramStatusSelect from './ProgramStatusSelect.jsx'
@@ -344,8 +345,7 @@ const TrackedEntityDialog = ({
                                         )}
                                     >
                                         {i18n.t('Related entity style')}:
-                                    </div>
-                                    <div className={styles.flexInnerColumnFlow}>
+                                    </div>                                    <div className={styles.flexInnerColumnFlow}>
                                         <ColorPicker
                                             label={i18n.t('Color')}
                                             color={
@@ -393,7 +393,9 @@ const TrackedEntityDialog = ({
                                 </>
                             )}
                         </div>
-                        <div className={styles.flexColumn} />
+                        <div className={styles.flexColumn}>
+                            <ZoomRange />
+                        </div>
                     </div>
                 )}
             </div>

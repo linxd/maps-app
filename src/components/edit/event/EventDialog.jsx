@@ -61,6 +61,7 @@ import ProgramStageSelect from '../../program/ProgramStageSelect.jsx'
 import BufferRadius from '../shared/BufferRadius.jsx'
 import GeometryCentroid from '../shared/GeometryCentroid.jsx'
 import { getPeriodValidationRules } from '../shared/validatePeriod.js'
+import ZoomRange from '../shared/ZoomRange.jsx'
 import styles from '../styles/LayerDialog.module.css'
 import EventStatusSelect from './EventStatusSelect.jsx'
 import { initializeEventLayer } from './initializeEventLayer.js'
@@ -524,6 +525,7 @@ const EventDialog = ({
                                         )
                                     }
                                 />
+                                <ZoomRange />
                             </div>
                             <div className={styles.flexColumn}>
                                 {program ? (

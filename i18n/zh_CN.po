@@ -676,7 +676,29 @@ msgid "External layer"
 msgstr "外部图层"
 
 msgid "Loading layer"
+msgstr "正在加载图层"
+
+msgid "Loads at zoom levels {{minZoom}}–{{maxZoom}}"
+msgstr "在缩放级别 {{minZoom}}–{{maxZoom}} 时加载"
+
+msgid "Visible zoom range"
+msgstr "可见缩放范围"
+
+msgid "Min zoom"
+msgstr "最小缩放级别"
+
+msgid "Max zoom"
+msgstr "最大缩放级别"
+
+msgid "Min zoom cannot be greater than max zoom"
+msgstr "最小缩放级别不能大于最大缩放级别"
+
+msgid ""
+"Zoom levels {{min}}-{{max}} ({{min}} = world view, {{max}} = most "
+"detailed). Leave empty for no limit."
 msgstr ""
+"缩放级别 {{min}}-{{max}}（{{min}} 为世界视图，{{max}} 为最详细）。"
+"留空表示不限制。"
 
 msgid "{{- name}} deleted."
 msgstr ""

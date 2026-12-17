@@ -189,12 +189,14 @@ const map = (state = defaultState, action) => {
         case types.MAP_NEW:
             return {
                 ...defaultState,
+                ...(state.mapZoom !== undefined && { mapZoom: state.mapZoom }),
             }
 
         case types.MAP_SET:
             return {
                 ...defaultState,
                 ...action.payload,
+                ...(state.mapZoom !== undefined && { mapZoom: state.mapZoom }),
                 basemap: {
                     ...defaultState.basemap,
                     ...action.payload.basemap,
@@ -205,6 +207,15 @@ const map = (state = defaultState, action) => {
             return {
                 ...state,
                 ...action.payload,
+            }
+
+        case types.MAP_ZOOM_SET:
+            if (state.mapZoom === action.zoom) {
+                return state
+            }
+            return {
+                ...state,
+                mapZoom: action.zoom,
             }
 
         case types.MAP_COORDINATE_OPEN:
